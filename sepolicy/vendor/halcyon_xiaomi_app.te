@@ -2,3 +2,7 @@
 # SPDX-FileCopyrightText: Halcyon Project
 # SPDX-License-Identifier: Apache-2.0
 #
+
+# Charging Limiter (input_suspend sysfs)
+allow halcyon_xiaomi_app sysfs_battery_supply:dir search;
+allow halcyon_xiaomi_app sysfs_battery_supply:file rw_file_perms;
