@@ -13,6 +13,10 @@ import androidx.preference.PreferenceManager
 import org.hlcyn.xiaomi.settings.battery.BatteryUtils
 import org.hlcyn.xiaomi.settings.battery.ChargingLimiterActivity
 import org.hlcyn.xiaomi.settings.battery.ChargingLimiterService
+import org.hlcyn.xiaomi.settings.display.AutoHbmService
+import org.hlcyn.xiaomi.settings.display.HbmActivity
+import org.hlcyn.xiaomi.settings.display.HbmTileService
+import org.hlcyn.xiaomi.settings.display.HbmUtils
 import org.hlcyn.xiaomi.settings.utils.ComponentUtils
 
 class BootCompletedReceiver : BroadcastReceiver() {
@@ -31,6 +35,14 @@ class BootCompletedReceiver : BroadcastReceiver() {
         ComponentUtils.setComponentEnabled(context, ChargingLimiterService::class.java, chargingLimiterSupported)
         if (chargingLimiterSupported && prefs.getBoolean(BatteryUtils.PREF_CHARGING_LIMITER, false)) {
             context.startService(Intent(context, ChargingLimiterService::class.java))
+        }
+
+        val hbmSupported = context.resources.getBoolean(R.bool.config_support_hbm)
+        ComponentUtils.setComponentEnabled(context, HbmActivity::class.java, hbmSupported)
+        ComponentUtils.setComponentEnabled(context, HbmTileService::class.java, hbmSupported)
+        ComponentUtils.setComponentEnabled(context, AutoHbmService::class.java, hbmSupported)
+        if (hbmSupported && HbmUtils.isAutoHbmEnabled(context)) {
+            HbmUtils.setAutoHbmEnabled(context, true)
         }
     }
 }

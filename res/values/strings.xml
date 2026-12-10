@@ -16,4 +16,15 @@
     <string name="charging_limit_title">Charging limit (%1$d%%)</string>
     <string name="charging_limit_summary">Suspend charging at %1$d%%</string>
     <string name="charging_limiter_footer">Limiting maximum charge helps prolong long-term battery health.</string>
+
+    <!-- High Brightness Mode (HBM) -->
+    <string name="hbm_title">High brightness mode</string>
+    <string name="hbm_enable_title">Enable HBM</string>
+    <string name="hbm_summary">Boost maximum display brightness in bright environments</string>
+    <string name="auto_hbm_section_title">Automatic HBM</string>
+    <string name="auto_hbm_title">Auto HBM</string>
+    <string name="auto_hbm_summary">Automatically enable HBM under direct sunlight</string>
+    <string name="auto_hbm_threshold_title">Light threshold</string>
+    <string name="auto_hbm_threshold_summary">Trigger HBM above %1$d lux</string>
+    <string name="hbm_footer">Prolonged use of High Brightness Mode increases power consumption and display temperature.</string>
 </resources>
