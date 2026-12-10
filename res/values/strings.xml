@@ -87,4 +87,11 @@
     <string name="doze_pocket_title">Pocket</string>
     <string name="doze_pocket_summary">Pulse display when taking the device out of your pocket</string>
     <string name="doze_footer">Enable Ambient display or Wake screen on gesture for sensor gestures to trigger when the screen is off.</string>
+
+    <!-- RGB LED / Light Notifications -->
+    <string name="light_title">Notification LED</string>
+    <string name="light_enable_title">Enable notification LED</string>
+    <string name="light_summary">Pulse the rear RGB LED for incoming notifications</string>
+    <string name="light_brightness_title">LED brightness</string>
+    <string name="light_footer">Notification access is required for the LED service to react to incoming notifications.</string>
 </resources>
