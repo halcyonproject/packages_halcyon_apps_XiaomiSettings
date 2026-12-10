@@ -14,6 +14,7 @@ import org.hlcyn.xiaomi.settings.battery.BatteryUtils
 import org.hlcyn.xiaomi.settings.battery.ChargingLimiterActivity
 import org.hlcyn.xiaomi.settings.battery.ChargingLimiterService
 import org.hlcyn.xiaomi.settings.display.AutoHbmService
+import org.hlcyn.xiaomi.settings.display.ColorService
 import org.hlcyn.xiaomi.settings.display.HbmActivity
 import org.hlcyn.xiaomi.settings.display.HbmTileService
 import org.hlcyn.xiaomi.settings.display.HbmUtils
@@ -43,6 +44,12 @@ class BootCompletedReceiver : BroadcastReceiver() {
         ComponentUtils.setComponentEnabled(context, AutoHbmService::class.java, hbmSupported)
         if (hbmSupported && HbmUtils.isAutoHbmEnabled(context)) {
             HbmUtils.setAutoHbmEnabled(context, true)
+        }
+
+        val colorServiceSupported = context.resources.getBoolean(R.bool.config_support_color_service)
+        ComponentUtils.setComponentEnabled(context, ColorService::class.java, colorServiceSupported)
+        if (colorServiceSupported) {
+            context.startService(Intent(context, ColorService::class.java))
         }
     }
 }

@@ -92,5 +92,10 @@
             </intent-filter>
         </service>
 
+        <service
+            android:name=".display.ColorService"
+            android:enabled="false"
+            android:exported="false" />
+
     </application>
 </manifest>
