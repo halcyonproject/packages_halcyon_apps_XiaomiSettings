@@ -27,4 +27,10 @@
     <string name="auto_hbm_threshold_title">Light threshold</string>
     <string name="auto_hbm_threshold_summary">Trigger HBM above %1$d lux</string>
     <string name="hbm_footer">Prolonged use of High Brightness Mode increases power consumption and display temperature.</string>
+
+    <!-- Touch Sampling Rate -->
+    <string name="touch_sampling_title">High touch sampling rate</string>
+    <string name="touch_sampling_enable_title">Enable high touch sampling</string>
+    <string name="touch_sampling_summary">Increase touch response rate for smoother scrolling and gaming</string>
+    <string name="touch_sampling_footer">Higher touch sampling rates improve touch latency at a slight battery cost.</string>
 </resources>

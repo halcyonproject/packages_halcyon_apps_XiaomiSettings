@@ -18,6 +18,9 @@ import org.hlcyn.xiaomi.settings.display.ColorService
 import org.hlcyn.xiaomi.settings.display.HbmActivity
 import org.hlcyn.xiaomi.settings.display.HbmTileService
 import org.hlcyn.xiaomi.settings.display.HbmUtils
+import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingActivity
+import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingTileService
+import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingUtils
 import org.hlcyn.xiaomi.settings.utils.ComponentUtils
 
 class BootCompletedReceiver : BroadcastReceiver() {
@@ -50,6 +53,13 @@ class BootCompletedReceiver : BroadcastReceiver() {
         ComponentUtils.setComponentEnabled(context, ColorService::class.java, colorServiceSupported)
         if (colorServiceSupported) {
             context.startService(Intent(context, ColorService::class.java))
+        }
+
+        val touchSamplingSupported = context.resources.getBoolean(R.bool.config_support_touch_sampling)
+        ComponentUtils.setComponentEnabled(context, TouchSamplingActivity::class.java, touchSamplingSupported)
+        ComponentUtils.setComponentEnabled(context, TouchSamplingTileService::class.java, touchSamplingSupported)
+        if (touchSamplingSupported && TouchSamplingUtils.isEnabled(context)) {
+            TouchSamplingUtils.setEnabled(context, true)
         }
     }
 }
