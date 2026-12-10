@@ -14,3 +14,14 @@ allow halcyon_xiaomi_app sysfs_graphics:file rw_file_perms;
 # Thermal Profiles (thermal_message/sconfig sysfs)
 allow halcyon_xiaomi_app sysfs_thermal:dir search;
 allow halcyon_xiaomi_app sysfs_thermal:file rw_file_perms;
+
+# Device-specific vendor HALs & custom sysfs types (add in your device tree's sepolicy if used):
+# Note: AOSP neverallows coredomain access to sysfs_leds, so LED nodes must be labeled with a
+# device-specific vendor type (e.g. vendor_sysfs_led_file) in vendor file_contexts/genfs_contexts.
+# allow halcyon_xiaomi_app vendor_sysfs_led_file:dir search;
+# allow halcyon_xiaomi_app vendor_sysfs_led_file:file rw_file_perms;
+# hal_client_domain(halcyon_xiaomi_app, hal_displayfeature)
+# hal_client_domain(halcyon_xiaomi_app, hal_touchfeature)
+# hal_client_domain(halcyon_xiaomi_app, hal_motor)
+# allow halcyon_xiaomi_app sysfs_touchscreen:dir search;
+# allow halcyon_xiaomi_app sysfs_touchscreen:file rw_file_perms;

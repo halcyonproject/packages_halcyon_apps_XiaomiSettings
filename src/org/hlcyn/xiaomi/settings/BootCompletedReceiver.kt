@@ -25,6 +25,9 @@ import org.hlcyn.xiaomi.settings.doze.DozeSettingsActivity
 import org.hlcyn.xiaomi.settings.doze.DozeUtils
 import org.hlcyn.xiaomi.settings.light.LightNotificationService
 import org.hlcyn.xiaomi.settings.light.LightSettingsActivity
+import org.hlcyn.xiaomi.settings.popupcamera.PopupCameraService
+import org.hlcyn.xiaomi.settings.popupcamera.PopupCameraSettingsActivity
+import org.hlcyn.xiaomi.settings.popupcamera.PopupCameraUtils
 import org.hlcyn.xiaomi.settings.speaker.ClearSpeakerActivity
 import org.hlcyn.xiaomi.settings.thermal.ThermalActivity
 import org.hlcyn.xiaomi.settings.thermal.ThermalService
@@ -102,5 +105,12 @@ class BootCompletedReceiver : BroadcastReceiver() {
         val lightSupported = context.resources.getBoolean(R.bool.config_support_light)
         ComponentUtils.setComponentEnabled(context, LightSettingsActivity::class.java, lightSupported)
         ComponentUtils.setComponentEnabled(context, LightNotificationService::class.java, lightSupported)
+
+        val popupCameraSupported = context.resources.getBoolean(R.bool.config_support_popup_camera)
+        ComponentUtils.setComponentEnabled(context, PopupCameraSettingsActivity::class.java, popupCameraSupported)
+        ComponentUtils.setComponentEnabled(context, PopupCameraService::class.java, popupCameraSupported)
+        if (popupCameraSupported) {
+            PopupCameraUtils.startService(context)
+        }
     }
 }

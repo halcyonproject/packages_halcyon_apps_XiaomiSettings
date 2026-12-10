@@ -94,4 +94,12 @@
     <string name="light_summary">Pulse the rear RGB LED for incoming notifications</string>
     <string name="light_brightness_title">LED brightness</string>
     <string name="light_footer">Notification access is required for the LED service to react to incoming notifications.</string>
+
+    <!-- Popup Camera -->
+    <string name="popup_camera_title">Popup camera</string>
+    <string name="popup_camera_summary">Configure motorized front camera LED and sound effects</string>
+    <string name="popup_led_title">Camera LED effect</string>
+    <string name="popup_led_summary">Illuminate the camera ring when raising or lowering</string>
+    <string name="popup_sound_title">Camera sound effect</string>
+    <string name="popup_sound_summary">Play a sound when the camera raises or lowers</string>
 </resources>

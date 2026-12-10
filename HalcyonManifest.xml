@@ -238,5 +238,26 @@
             </intent-filter>
         </service>
 
+        <activity
+            android:name=".popupcamera.PopupCameraSettingsActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/popup_camera_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.system" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/popup_camera_summary" />
+        </activity>
+
+        <service
+            android:name=".popupcamera.PopupCameraService"
+            android:enabled="false"
+            android:exported="false" />
+
     </application>
 </manifest>
