@@ -18,6 +18,7 @@ import org.hlcyn.xiaomi.settings.display.ColorService
 import org.hlcyn.xiaomi.settings.display.HbmActivity
 import org.hlcyn.xiaomi.settings.display.HbmTileService
 import org.hlcyn.xiaomi.settings.display.HbmUtils
+import org.hlcyn.xiaomi.settings.speaker.ClearSpeakerActivity
 import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingActivity
 import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingTileService
 import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingUtils
@@ -61,5 +62,8 @@ class BootCompletedReceiver : BroadcastReceiver() {
         if (touchSamplingSupported && TouchSamplingUtils.isEnabled(context)) {
             TouchSamplingUtils.setEnabled(context, true)
         }
+
+        val clearSpeakerSupported = context.resources.getBoolean(R.bool.config_support_clear_speaker)
+        ComponentUtils.setComponentEnabled(context, ClearSpeakerActivity::class.java, clearSpeakerSupported)
     }
 }

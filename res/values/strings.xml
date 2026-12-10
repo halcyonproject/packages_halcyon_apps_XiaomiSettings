@@ -33,4 +33,11 @@
     <string name="touch_sampling_enable_title">Enable high touch sampling</string>
     <string name="touch_sampling_summary">Increase touch response rate for smoother scrolling and gaming</string>
     <string name="touch_sampling_footer">Higher touch sampling rates improve touch latency at a slight battery cost.</string>
+
+    <!-- Clear Speaker -->
+    <string name="clear_speaker_title">Clear speaker</string>
+    <string name="clear_speaker_enable_title">Play cleaning audio</string>
+    <string name="clear_speaker_summary">Play a 30-second audio tone to help clear dust and water from the speaker</string>
+    <string name="clear_speaker_progress">Cleaning speaker… %1$ds remaining</string>
+    <string name="clear_speaker_footer">Place the device with the speaker facing downward at maximum volume for best results.</string>
 </resources>
