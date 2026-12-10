@@ -20,6 +20,9 @@ import org.hlcyn.xiaomi.settings.display.ColorService
 import org.hlcyn.xiaomi.settings.display.HbmActivity
 import org.hlcyn.xiaomi.settings.display.HbmTileService
 import org.hlcyn.xiaomi.settings.display.HbmUtils
+import org.hlcyn.xiaomi.settings.doze.DozeService
+import org.hlcyn.xiaomi.settings.doze.DozeSettingsActivity
+import org.hlcyn.xiaomi.settings.doze.DozeUtils
 import org.hlcyn.xiaomi.settings.speaker.ClearSpeakerActivity
 import org.hlcyn.xiaomi.settings.thermal.ThermalActivity
 import org.hlcyn.xiaomi.settings.thermal.ThermalService
@@ -85,6 +88,13 @@ class BootCompletedReceiver : BroadcastReceiver() {
         ComponentUtils.setComponentEnabled(context, ThermalTileService::class.java, thermalTileSupported)
         if (thermalSupported) {
             ThermalUtils.startService(context)
+        }
+
+        val dozeSupported = context.resources.getBoolean(R.bool.config_support_doze)
+        ComponentUtils.setComponentEnabled(context, DozeSettingsActivity::class.java, dozeSupported)
+        ComponentUtils.setComponentEnabled(context, DozeService::class.java, dozeSupported)
+        if (dozeSupported) {
+            DozeUtils.checkDozeService(context)
         }
     }
 }

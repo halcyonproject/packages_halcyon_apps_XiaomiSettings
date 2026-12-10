@@ -67,4 +67,24 @@
     <string name="thermal_navigation">Navigation</string>
     <string name="thermal_streaming">Streaming</string>
     <string name="thermal_video">Video</string>
+
+    <!-- Doze / Ambient Display -->
+    <string name="doze_title">Ambient display gestures</string>
+    <string name="doze_summary">Configure wake gestures for ambient display</string>
+    <string name="doze_enable_title">Ambient display</string>
+    <string name="doze_enable_summary">Wake screen when receiving notifications or using gestures</string>
+    <string name="doze_wake_on_gesture_title">Wake screen on gesture</string>
+    <string name="doze_wake_on_gesture_summary">Turn on full lock screen instead of pulsing ambient display</string>
+    <string name="doze_gestures_title">Gestures</string>
+    <string name="doze_aod_title">Single tap / AOD sensor</string>
+    <string name="doze_aod_summary">Pulse ambient display on tap</string>
+    <string name="doze_pickup_title">Pick-up</string>
+    <string name="doze_pickup_summary">Pulse display when picking up the device</string>
+    <string name="doze_tilt_title">Tilt to wake</string>
+    <string name="doze_tilt_summary">Pulse display when tilting the device</string>
+    <string name="doze_hand_wave_title">Hand wave</string>
+    <string name="doze_hand_wave_summary">Pulse display when waving your hand over the proximity sensor</string>
+    <string name="doze_pocket_title">Pocket</string>
+    <string name="doze_pocket_summary">Pulse display when taking the device out of your pocket</string>
+    <string name="doze_footer">Enable Ambient display or Wake screen on gesture for sensor gestures to trigger when the screen is off.</string>
 </resources>
