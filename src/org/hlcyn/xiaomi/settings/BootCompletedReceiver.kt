@@ -13,6 +13,8 @@ import androidx.preference.PreferenceManager
 import org.hlcyn.xiaomi.settings.battery.BatteryUtils
 import org.hlcyn.xiaomi.settings.battery.ChargingLimiterActivity
 import org.hlcyn.xiaomi.settings.battery.ChargingLimiterService
+import org.hlcyn.xiaomi.settings.dirac.DiracActivity
+import org.hlcyn.xiaomi.settings.dirac.DiracUtils
 import org.hlcyn.xiaomi.settings.display.AutoHbmService
 import org.hlcyn.xiaomi.settings.display.ColorService
 import org.hlcyn.xiaomi.settings.display.HbmActivity
@@ -65,5 +67,11 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         val clearSpeakerSupported = context.resources.getBoolean(R.bool.config_support_clear_speaker)
         ComponentUtils.setComponentEnabled(context, ClearSpeakerActivity::class.java, clearSpeakerSupported)
+
+        val diracSupported = context.resources.getBoolean(R.bool.config_support_dirac)
+        ComponentUtils.setComponentEnabled(context, DiracActivity::class.java, diracSupported)
+        if (diracSupported) {
+            DiracUtils.initialize(context)
+        }
     }
 }

@@ -40,4 +40,15 @@
     <string name="clear_speaker_summary">Play a 30-second audio tone to help clear dust and water from the speaker</string>
     <string name="clear_speaker_progress">Cleaning speaker… %1$ds remaining</string>
     <string name="clear_speaker_footer">Place the device with the speaker facing downward at maximum volume for best results.</string>
+
+    <!-- Dirac Sound -->
+    <string name="dirac_title">Mi Sound Enhancer</string>
+    <string name="dirac_enable_title">Enable Mi Sound Enhancer</string>
+    <string name="dirac_summary">Optimize audio output with Dirac sound tuning</string>
+    <string name="dirac_headset_title">Headphone type</string>
+    <string name="dirac_headset_none">Default</string>
+    <string name="dirac_headset_earbuds">Mi Earbuds</string>
+    <string name="dirac_headset_in_ear">Mi In-Ear</string>
+    <string name="dirac_headset_piston">Mi Piston</string>
+    <string name="dirac_headset_over_ear">Mi Over-Ear</string>
 </resources>
