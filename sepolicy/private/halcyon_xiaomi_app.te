@@ -1,0 +1,27 @@
+#
+# SPDX-FileCopyrightText: Halcyon Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+typeattribute halcyon_xiaomi_app coredomain, mlstrustedsubject;
+
+app_domain(halcyon_xiaomi_app)
+
+allow halcyon_xiaomi_app {
+    activity_service
+    activity_task_service
+    app_api_service
+    audioserver_service
+    audio_service
+    content_capture_service
+    media_session_service
+    mediaserver_service
+    sensorservice_service
+    statusbar_service
+    surfaceflinger_service
+}:service_manager find;
+
+allow halcyon_xiaomi_app system_app_data_file:dir create_dir_perms;
+allow halcyon_xiaomi_app system_app_data_file:{ file lnk_file } create_file_perms;
+
+dontaudit halcyon_xiaomi_app default_prop:file read;

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Halcyon Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <overlayable name="XiaomiSettingsConfig">
+        <policy type="product|system_ext|vendor|odm">
+            <item type="bool" name="config_support_charging_limiter" />
+            <item type="bool" name="config_support_hbm" />
+            <item type="bool" name="config_support_color_service" />
+            <item type="bool" name="config_support_touch_sampling" />
+            <item type="bool" name="config_support_clear_speaker" />
+            <item type="bool" name="config_support_dirac" />
+            <item type="bool" name="config_support_thermal" />
+            <item type="bool" name="config_support_thermal_tile" />
+            <item type="bool" name="config_support_doze" />
+            <item type="bool" name="config_support_light" />
+            <item type="bool" name="config_support_popup_camera" />
+
+            <item type="string" name="config_charging_limit_node" />
+            <item type="string" name="config_charging_limit_suspend_value" />
+            <item type="string" name="config_charging_limit_resume_value" />
+
+            <item type="string" name="config_hbm_node" />
+            <item type="string" name="config_hbm_enable_value" />
+            <item type="string" name="config_hbm_disable_value" />
+            <item type="integer" name="config_hbm_auto_lux_threshold" />
+
+            <item type="string" name="config_touch_sampling_backend" />
+            <item type="string" name="config_touch_sampling_node" />
+
+            <item type="string" name="config_thermal_sconfig_node" />
+
+            <item type="bool" name="config_doze_has_aod_sensor" />
+            <item type="bool" name="config_doze_has_pickup_sensor" />
+            <item type="bool" name="config_doze_has_tilt_sensor" />
+            <item type="bool" name="config_doze_has_proximity_sensor" />
+            <item type="string" name="config_doze_aod_sensor_type" />
+            <item type="string" name="config_doze_pickup_sensor_type" />
+            <item type="string" name="config_doze_mode_node" />
+
+            <item type="string" name="config_led_base_path" />
+        </policy>
+    </overlayable>
+</resources>

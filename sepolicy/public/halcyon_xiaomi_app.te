@@ -1,0 +1,6 @@
+#
+# SPDX-FileCopyrightText: Halcyon Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type halcyon_xiaomi_app, domain;

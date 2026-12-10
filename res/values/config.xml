@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Halcyon Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Feature toggles (all disabled by default; enable per-device via RRO) -->
+    <bool name="config_support_charging_limiter">false</bool>
+    <bool name="config_support_hbm">false</bool>
+    <bool name="config_support_color_service">false</bool>
+    <bool name="config_support_touch_sampling">false</bool>
+    <bool name="config_support_clear_speaker">false</bool>
+    <bool name="config_support_dirac">false</bool>
+    <bool name="config_support_thermal">false</bool>
+    <bool name="config_support_thermal_tile">false</bool>
+    <bool name="config_support_doze">false</bool>
+    <bool name="config_support_light">false</bool>
+    <bool name="config_support_popup_camera">false</bool>
+
+    <!-- Charging Limiter -->
+    <string name="config_charging_limit_node" translatable="false">/sys/class/power_supply/battery/input_suspend</string>
+    <string name="config_charging_limit_suspend_value" translatable="false">1</string>
+    <string name="config_charging_limit_resume_value" translatable="false">0</string>
+
+    <!-- High Brightness Mode (HBM) -->
+    <string name="config_hbm_node" translatable="false">/sys/devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param</string>
+    <string name="config_hbm_enable_value" translatable="false">0x10000</string>
+    <string name="config_hbm_disable_value" translatable="false">0xF0000</string>
+    <integer name="config_hbm_auto_lux_threshold">20000</integer>
+
+    <!-- Touch Sampling Rate -->
+    <string name="config_touch_sampling_backend" translatable="false">hal</string>
+    <string name="config_touch_sampling_node" translatable="false">/sys/devices/platform/goodix_ts.0/switch_report_rate</string>
+
+    <!-- Thermal Profiles -->
+    <string name="config_thermal_sconfig_node" translatable="false">/sys/class/thermal/thermal_message/sconfig</string>
+
+    <!-- Doze / Ambient Display -->
+    <bool name="config_doze_has_aod_sensor">false</bool>
+    <bool name="config_doze_has_pickup_sensor">false</bool>
+    <bool name="config_doze_has_tilt_sensor">false</bool>
+    <bool name="config_doze_has_proximity_sensor">false</bool>
+    <string name="config_doze_aod_sensor_type" translatable="false">xiaomi.sensor.aod</string>
+    <string name="config_doze_pickup_sensor_type" translatable="false">xiaomi.sensor.pickup</string>
+    <string name="config_doze_mode_node" translatable="false"></string>
+
+    <!-- RGB LED / Light Notifications -->
+    <string name="config_led_base_path" translatable="false">/sys/class/leds/aw21024_led</string>
+</resources>
