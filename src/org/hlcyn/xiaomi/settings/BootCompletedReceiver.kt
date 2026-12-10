@@ -21,6 +21,10 @@ import org.hlcyn.xiaomi.settings.display.HbmActivity
 import org.hlcyn.xiaomi.settings.display.HbmTileService
 import org.hlcyn.xiaomi.settings.display.HbmUtils
 import org.hlcyn.xiaomi.settings.speaker.ClearSpeakerActivity
+import org.hlcyn.xiaomi.settings.thermal.ThermalActivity
+import org.hlcyn.xiaomi.settings.thermal.ThermalService
+import org.hlcyn.xiaomi.settings.thermal.ThermalTileService
+import org.hlcyn.xiaomi.settings.thermal.ThermalUtils
 import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingActivity
 import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingTileService
 import org.hlcyn.xiaomi.settings.touchsampling.TouchSamplingUtils
@@ -72,6 +76,15 @@ class BootCompletedReceiver : BroadcastReceiver() {
         ComponentUtils.setComponentEnabled(context, DiracActivity::class.java, diracSupported)
         if (diracSupported) {
             DiracUtils.initialize(context)
+        }
+
+        val thermalSupported = context.resources.getBoolean(R.bool.config_support_thermal)
+        val thermalTileSupported = thermalSupported && context.resources.getBoolean(R.bool.config_support_thermal_tile)
+        ComponentUtils.setComponentEnabled(context, ThermalActivity::class.java, thermalSupported)
+        ComponentUtils.setComponentEnabled(context, ThermalService::class.java, thermalSupported)
+        ComponentUtils.setComponentEnabled(context, ThermalTileService::class.java, thermalTileSupported)
+        if (thermalSupported) {
+            ThermalUtils.startService(context)
         }
     }
 }
