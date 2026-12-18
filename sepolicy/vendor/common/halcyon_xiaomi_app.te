@@ -3,14 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Charging Limiter (input_suspend sysfs)
-allow halcyon_xiaomi_app sysfs_battery_supply:dir search;
-allow halcyon_xiaomi_app sysfs_battery_supply:file rw_file_perms;
-
-# High Brightness Mode & Doze (disp_param / doze_mode sysfs)
-allow halcyon_xiaomi_app sysfs_graphics:dir search;
-allow halcyon_xiaomi_app sysfs_graphics:file rw_file_perms;
-
 # Thermal Profiles (thermal_message/sconfig sysfs)
 allow halcyon_xiaomi_app sysfs_thermal:dir search;
 allow halcyon_xiaomi_app sysfs_thermal:file rw_file_perms;
